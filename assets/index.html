@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6b3038">
+<title>C&I Wedding | Find Your Seat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--burgundy:#6b3038;--burgundy-dark:#4c2028;--coffee:#5a4438;--olive:#68704c;--sage:#a6a88a;--cream:#f8f4ec;--champagne:#e8d8bd;--ink:#382e29;--muted:#786d64;--white:#fffdf9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 8% 12%,rgba(166,168,138,.20),transparent 28%),radial-gradient(ellipse at 92% 82%,rgba(107,48,56,.12),transparent 30%),var(--cream)}
+.page{width:min(760px,calc(100% - 32px));margin:0 auto;padding:30px 0 44px}
+.hero{position:relative;overflow:hidden;text-align:center;background:var(--burgundy);color:#fff8ee;border-radius:24px;padding:32px 28px 30px;box-shadow:0 16px 42px rgba(76,32,40,.16)}
+.hero:before,.hero:after{content:"❧";position:absolute;color:rgba(232,216,189,.36);font-size:80px;line-height:1;pointer-events:none}
+.hero:before{left:12px;top:10px;transform:rotate(-35deg)}
+.hero:after{right:12px;bottom:8px;transform:rotate(145deg)}
+.pre-title{font:500 11px/1.5 Arial,sans-serif;letter-spacing:3.2px;text-transform:uppercase;color:#eadcc8;margin:0 0 6px}
+.monogram{font-family:"Great Vibes",cursive;font-size:clamp(50px,8.5vw,72px);line-height:1.08;letter-spacing:1.5px;margin:0;color:var(--champagne);font-weight:400;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.date{font:600 12px/1.4 Arial,sans-serif;letter-spacing:2.6px;color:#eadcc8;margin:10px 0 0}
+.card{background:var(--white);border:1px solid #e7ddce;border-radius:20px;padding:28px;margin:22px 0;box-shadow:0 8px 26px rgba(69,51,39,.06)}
+.kicker{text-align:center;text-transform:uppercase;letter-spacing:2.5px;font:10px Arial,sans-serif;color:var(--olive)}
+h2{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;font-weight:600;color:var(--burgundy);margin:8px 0 10px}
+.intro{text-align:center;color:var(--muted);font:14px/1.6 Arial,sans-serif;margin:0 auto 22px;max-width:470px}
+.search{display:flex;gap:9px;max-width:520px;margin:auto}
+input{flex:1;min-width:0;padding:15px 16px;border:1px solid #d8cbb9;border-radius:12px;background:#fff;font:15px Arial,sans-serif;color:var(--ink);outline:none}
+input:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(104,112,76,.13)}
+button{border:0;border-radius:12px;background:var(--olive);color:white;padding:0 22px;font:bold 14px Arial,sans-serif;cursor:pointer}
+button:hover{background:#525a3a}
+.result{display:none;max-width:520px;margin:20px auto 0;border-radius:15px;background:#f1f0e7;border:1px solid #d9dbc8;padding:20px;text-align:center}
+.result.show{display:block}.result .small{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--olive)}
+.result .guest{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;color:var(--burgundy);margin:8px 0}
+.table-number{font:bold 30px Arial,sans-serif;color:var(--coffee);margin:7px 0 3px}
+.result-row{padding:10px 0;border-bottom:1px solid #dedfce}.result-row:last-child{border-bottom:0}
+.message{font:14px/1.5 Arial,sans-serif;color:var(--muted);text-align:center;margin:18px 0 0}
+.footer{text-align:center;color:var(--muted);font:12px/1.7 Arial,sans-serif;padding:8px 12px}.footer strong{font-family:"Great Vibes",cursive;color:var(--burgundy);font-weight:400;font-size:24px;letter-spacing:.5px}
+.ornament{color:var(--olive);font-size:23px;text-align:center;margin:14px 0}
+@media(max-width:520px){.page{width:min(100% - 22px,760px);padding-top:12px}.hero{padding:26px 16px 24px;border-radius:18px}.card{padding:23px 16px}.search{flex-direction:column}button{padding:15px}.hero:before,.hero:after{font-size:54px}}
+
+.timeline-card{margin:18px 0 22px;padding:18px 18px 16px;background:linear-gradient(145deg,#713640 0%,#622a34 100%);color:#fff8ee;border-radius:18px;box-shadow:0 10px 28px rgba(76,32,40,.13);position:relative;overflow:hidden}
+.timeline-heading{position:relative;text-align:center;font-family:"Alex Brush",cursive;font-size:clamp(34px,5.5vw,42px);line-height:1.05;font-weight:400;color:#fff2df;margin:0 0 12px}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:0}
+.timeline:before{content:"";position:absolute;top:72px;left:16.67%;right:16.67%;height:1.5px;background:rgba(244,231,210,.82);z-index:0}
+.event{position:relative;text-align:center;z-index:1;min-width:0}
+.event-image{display:block;width:58px;height:58px;object-fit:contain;margin:0 auto;position:relative;z-index:2}
+.event:after{content:"";position:absolute;top:58px;left:50%;height:14px;width:1.5px;background:rgba(244,231,210,.82);transform:translateX(-50%);z-index:1}
+.event:before{content:"";position:absolute;top:68px;left:50%;width:9px;height:9px;border-radius:50%;background:#f4e7d2;border:2px solid #713640;transform:translateX(-50%);z-index:3}
+.event-time{font:bold 13px Arial,sans-serif;color:var(--champagne);letter-spacing:.4px;margin-top:21px;position:relative;z-index:2}
+.event-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-weight:600;color:#fff8ee;margin-top:2px;position:relative;z-index:2}
+@media(max-width:520px){.timeline-card{padding:15px 9px 14px}.timeline-heading{margin-bottom:10px;font-size:32px}.timeline{gap:2px}.timeline:before{left:16.67%;right:16.67%;top:64px}.event-image{width:52px;height:52px}.event:after{top:52px;height:12px}.event:before{top:60px;width:8px;height:8px}.event-time{font-size:11px;margin-top:18px}.event-name{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+  <p class="pre-title">Seating Arrangement for the Wedding of</p>
+  <h1 class="monogram">Cai and Irv</h1>
+  <p class="date">JANUARY 16, 2027</p>
+</header>
+
+<section class="timeline-card" aria-label="Wedding event timeline">
+  <div class="timeline-heading">Timeline of the Event</div>
+  <div class="timeline">
+    <div class="event">
+      <img class="event-image" src="assets/cocktail.svg" alt="Cocktail glass illustration">
+      <div class="event-time">5:00 PM</div>
+      <div class="event-name">Cocktail</div>
+    </div>
+    <div class="event">
+      <img class="event-image" src="assets/disco-ball.svg" alt="Disco ball illustration">
+      <div class="event-time">6:00 PM</div>
+      <div class="event-name">Program Proper</div>
+    </div>
+    <div class="event">
+      <img class="event-image" src="assets/after-party.svg" alt="The After Party illustration">
+      <div class="event-time">8:00 PM</div>
+      <div class="event-name">After Party</div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+<div class="kicker">Welcome to our wedding reception</div><h2>Find Your Seat</h2>
+<p class="intro">We’re so happy to celebrate with you. Enter your name below to find your assigned table.</p>
+<form class="search" id="searchForm"><input id="guestName" type="search" placeholder="Enter your first or full name" autocomplete="off" aria-label="Guest name"><button type="submit">Find My Table</button></form>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="message" id="message">Please use the name provided on your wedding invitation.</p><div class="ornament">❧</div>
+</section>
+<footer class="footer"><strong>With love, Irvin &amp; Cairo</strong><br>Thank you for being part of our special day.<br><span>#BeCAImingOneWithIRV</span></footer>
+</main>
+<script>
+const guests = [
+  {
+    "name": "Fr. Augustine Baas",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Melinda Maraan",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Mike Maraan",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Norma Alegre",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Maila Reyes",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Joji Jerome Kawakami",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Mary Grace G. Ramirez",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Emerson U. Ramirez",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Gloria Grimaldo",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Anselmo Grimaldo",
+    "table": "VIP Table 1"
+  },
+  {
+    "name": "Emiliana Bagaub",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Igmedio Bagaub",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Cecile Robles",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Anya Isabela V. Robles",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Malou Elliot",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Derek John Elliot",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Maria Diana Vilela",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Russel Robles",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Vilma O. Bucol",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Ruben T. Bucol Jr.",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Rogelio Romil Amante",
+    "table": "VIP Table 2"
+  },
+  {
+    "name": "Marjorie Reyes",
+    "table": "Table 1"
+  },
+  {
+    "name": "Paul Enrick Foronda",
+    "table": "Table 1"
+  },
+  {
+    "name": "Cyndy Canillas",
+    "table": "Table 1"
+  },
+  {
+    "name": "Rhiley Canillas",
+    "table": "Table 1"
+  },
+  {
+    "name": "Rosario Arabaca",
+    "table": "Table 1"
+  },
+  {
+    "name": "Carl Justine Reyes",
+    "table": "Table 1"
+  },
+  {
+    "name": "Clarence James Reyes",
+    "table": "Table 1"
+  },
+  {
+    "name": "Jana Monica",
+    "table": "Table 1"
+  },
+  {
+    "name": "Anastasia Margaux Reyes",
+    "table": "Table 1"
+  },
+  {
+    "name": "Athena Eloise Reyes",
+    "table": "Table 1"
+  },
+  {
+    "name": "Norma Alegre (+1)",
+    "table": "Table 1"
+  },
+  {
+    "name": "Edward Bagaub",
+    "table": "Table 2"
+  },
+  {
+    "name": "Ma. Margarita Natividad",
+    "table": "Table 2"
+  },
+  {
+    "name": "Empress Margareth Bagaub",
+    "table": "Table 2"
+  },
+  {
+    "name": "Mia Anne Bagaub",
+    "table": "Table 2"
+  },
+  {
+    "name": "Josef Raymond Bagaub",
+    "table": "Table 2"
+  },
+  {
+    "name": "Ellyze Margaux Bagaub",
+    "table": "Table 2"
+  },
+  {
+    "name": "Conner John Elliott",
+    "table": "Table 2"
+  },
+  {
+    "name": "Derek Joshua Elliott",
+    "table": "Table 2"
+  },
+  {
+    "name": "Hugh Usher Elliott",
+    "table": "Table 2"
+  },
+  {
+    "name": "Kian Marcus Elliot",
+    "table": "Table 2"
+  },
+  {
+    "name": "Camille M. Pandes",
+    "table": "Table 3"
+  },
+  {
+    "name": "Julius Madrid",
+    "table": "Table 3"
+  },
+  {
+    "name": "Janine T. Dadea",
+    "table": "Table 3"
+  },
+  {
+    "name": "Sandra M. Cruz",
+    "table": "Table 3"
+  },
+  {
+    "name": "Samara Drei M. Cruz",
+    "table": "Table 3"
+  },
+  {
+    "name": "Darell E. Cruz",
+    "table": "Table 3"
+  },
+  {
+    "name": "Ian Ardee D. Bitancor",
+    "table": "Table 3"
+  },
+  {
+    "name": "Dominic Cisneros",
+    "table": "Table 3"
+  },
+  {
+    "name": "John Prince S. Herasta",
+    "table": "Table 3"
+  },
+  {
+    "name": "Michael Ryan E. De Chavez",
+    "table": "Table 3"
+  },
+  {
+    "name": "Dave Pascual",
+    "table": "Table 3"
+  },
+  {
+    "name": "Arc Gabrielle R. Reyes",
+    "table": "Table 4"
+  },
+  {
+    "name": "Elaisa Mariez A. Cinco",
+    "table": "Table 4"
+  },
+  {
+    "name": "Manel R. Velasquez",
+    "table": "Table 4"
+  },
+  {
+    "name": "Pamela Mae M. Garcia",
+    "table": "Table 4"
+  },
+  {
+    "name": "Romar Bondilles",
+    "table": "Table 4"
+  },
+  {
+    "name": "Nathania Grace P. Laforteza",
+    "table": "Table 4"
+  },
+  {
+    "name": "Willem Tolentino",
+    "table": "Table 4"
+  },
+  {
+    "name": "Michael Roy Santiago",
+    "table": "Table 4"
+  },
+  {
+    "name": "Chris Benzon Santos",
+    "table": "Table 4"
+  },
+  {
+    "name": "Jasmine Tubio",
+    "table": "Table 4"
+  },
+  {
+    "name": "Jose Marie G. Diamante",
+    "table": "Table 5"
+  },
+  {
+    "name": "Ana Liza Reyes",
+    "table": "Table 5"
+  },
+  {
+    "name": "Juliet Grimaldo",
+    "table": "Table 5"
+  },
+  {
+    "name": "Pablo Grimaldo",
+    "table": "Table 5"
+  },
+  {
+    "name": "Cora Baas",
+    "table": "Table 5"
+  },
+  {
+    "name": "Junior Baas",
+    "table": "Table 5"
+  },
+  {
+    "name": "Romeo Baas",
+    "table": "Table 5"
+  },
+  {
+    "name": "Mylene Reyes",
+    "table": "Table 5"
+  },
+  {
+    "name": "Marinela Velasquez",
+    "table": "Table 5"
+  },
+  {
+    "name": "Maddie Velasquez",
+    "table": "Table 5"
+  },
+  {
+    "name": "Rodelyn Lapinig",
+    "table": "Table 6"
+  },
+  {
+    "name": "Nancy Francisco",
+    "table": "Table 6"
+  },
+  {
+    "name": "Sarah Grace Sinahan",
+    "table": "Table 6"
+  },
+  {
+    "name": "Noli Sinahan",
+    "table": "Table 6"
+  },
+  {
+    "name": "Nieldwin Sinahan",
+    "table": "Table 6"
+  },
+  {
+    "name": "Ma. Lourdes Sinahan",
+    "table": "Table 6"
+  },
+  {
+    "name": "Arnold Lapinig",
+    "table": "Table 6"
+  },
+  {
+    "name": "Roderick Lapinig",
+    "table": "Table 6"
+  },
+  {
+    "name": "Marilou Orsabia",
+    "table": "Table 6"
+  },
+  {
+    "name": "Roger Orsabia",
+    "table": "Table 6"
+  },
+  {
+    "name": "Ian Tapawan",
+    "table": "Table 7"
+  },
+  {
+    "name": "Cedrick Juanilo",
+    "table": "Table 7"
+  },
+  {
+    "name": "Aerro Teope",
+    "table": "Table 7"
+  },
+  {
+    "name": "Jasper Garcia",
+    "table": "Table 7"
+  },
+  {
+    "name": "Joel Wanagen",
+    "table": "Table 7"
+  },
+  {
+    "name": "Noee Oriarte",
+    "table": "Table 7"
+  },
+  {
+    "name": "Leanne Bernardino",
+    "table": "Table 7"
+  },
+  {
+    "name": "Nestor Orsabia",
+    "table": "Table 7"
+  },
+  {
+    "name": "Kuya Boy",
+    "table": "Table 7"
+  },
+  {
+    "name": "Ate Lina",
+    "table": "Table 7"
+  },
+  {
+    "name": "Angelique Leila Reyes",
+    "table": "Table 8"
+  },
+  {
+    "name": "Koji Miguel Kawakami",
+    "table": "Table 8"
+  },
+  {
+    "name": "Clark Borgonia",
+    "table": "Table 8"
+  },
+  {
+    "name": "Clarisse Borgonia",
+    "table": "Table 8"
+  },
+  {
+    "name": "Raimielle Dugos",
+    "table": "Table 8"
+  },
+  {
+    "name": "Vince Dugos",
+    "table": "Table 8"
+  },
+  {
+    "name": "Caela Louise Borgonia",
+    "table": "Table 8"
+  },
+  {
+    "name": "Carl Borgonia",
+    "table": "Table 8"
+  },
+  {
+    "name": "Cyan Martin Borgonia",
+    "table": "Table 8"
+  },
+  {
+    "name": "Codi Foronda",
+    "table": "Table 8"
+  },
+  {
+    "name": "Anne Mary Fabregas",
+    "table": "Table 9"
+  },
+  {
+    "name": "Silver Esocta",
+    "table": "Table 9"
+  },
+  {
+    "name": "Vince Cabingue",
+    "table": "Table 9"
+  },
+  {
+    "name": "Jemimah Algar",
+    "table": "Table 9"
+  },
+  {
+    "name": "Blessed Princess",
+    "table": "Table 9"
+  },
+  {
+    "name": "Vince Caseres",
+    "table": "Table 9"
+  },
+  {
+    "name": "Rodney Santiago",
+    "table": "Table 9"
+  },
+  {
+    "name": "Christian Sernicola",
+    "table": "Table 9"
+  },
+  {
+    "name": "Jeremias Torno",
+    "table": "Table 9"
+  },
+  {
+    "name": "Hazel Abalona",
+    "table": "Table 10"
+  },
+  {
+    "name": "Hyacinth Dadap",
+    "table": "Table 10"
+  },
+  {
+    "name": "Cathy Almenar",
+    "table": "Table 10"
+  },
+  {
+    "name": "Bam Reyes",
+    "table": "Table 10"
+  },
+  {
+    "name": "Irene Hildawa",
+    "table": "Table 10"
+  },
+  {
+    "name": "Maverick Velasquez",
+    "table": "Table 10"
+  },
+  {
+    "name": "Kei Anne Velasquez",
+    "table": "Table 10"
+  },
+  {
+    "name": "Marco Velasquez",
+    "table": "Table 10"
+  },
+  {
+    "name": "Keily Mavic Velasquez",
+    "table": "Table 10"
+  },
+  {
+    "name": "Ashley Velasquez",
+    "table": "Table 10"
+  },
+  {
+    "name": "Peach Lee",
+    "table": "Table 11"
+  },
+  {
+    "name": "Mica Manalo",
+    "table": "Table 11"
+  },
+  {
+    "name": "Rishma Gonzaga",
+    "table": "Table 11"
+  },
+  {
+    "name": "Yeng Estrella",
+    "table": "Table 11"
+  },
+  {
+    "name": "Hennesy Ferreras",
+    "table": "Table 11"
+  },
+  {
+    "name": "Jhong Canonce",
+    "table": "Table 11"
+  },
+  {
+    "name": "Drea Tejada",
+    "table": "Table 11"
+  },
+  {
+    "name": "Jori Bonifacio",
+    "table": "Table 11"
+  },
+  {
+    "name": "Jimlan Abdulaziz",
+    "table": "Table 11"
+  },
+  {
+    "name": "Vilma Veran",
+    "table": "Table 11"
+  }
+];
+const form=document.getElementById("searchForm"),input=document.getElementById("guestName"),result=document.getElementById("result"),message=document.getElementById("message");
+function normalize(v){return v.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+form.addEventListener("submit",e=>{
+ e.preventDefault();const q=normalize(input.value);result.className="result show";
+ if(!q){result.innerHTML='<div class="small">A little reminder</div><p class="guest">Please enter your name</p>';message.textContent="Enter the name on your wedding invitation to search.";return}
+ // Match by entered name fragment, allowing first name, surname, or full name.
+ const matches=guests.filter(g=>normalize(g.name).includes(q));
+ // Deduplicate identical guest/table rows in case the source contains repeated lines.
+ const unique=[...new Map(matches.map(g=>[normalize(g.name)+"|"+g.table,g])).values()];
+ if(unique.length===1){
+   const g=unique[0];result.innerHTML='<div class="small">We found your table</div><div class="guest">'+escapeHTML(g.name)+'</div><div class="table-number">'+escapeHTML(g.table)+'</div>';
+   message.textContent="We look forward to celebrating with you!";
+ }else if(unique.length>1){
+   result.innerHTML='<div class="small">We found more than one match</div>'+unique.map(g=>'<div class="result-row"><div class="guest">'+escapeHTML(g.name)+'</div><div class="table-number">'+escapeHTML(g.table)+'</div></div>').join("");
+   message.textContent="Please check the name and table shown. If you need help, contact our wedding coordinator.";
+ }else{
+   result.innerHTML='<div class="small">No match found</div><p class="guest">We couldn’t find that name.</p>';
+   message.textContent="Try another spelling or contact our wedding coordinator for assistance.";
+ }
+});
+</script>
+</body></html>
