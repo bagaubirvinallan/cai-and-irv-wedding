@@ -1,0 +1,6 @@
+{
+  "name": "Cai & Irv Wedding | Find Your Seat",
+  "description": "Elegant wedding reception seating finder and event timeline for Irvin & Cairo — January 16, 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

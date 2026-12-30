@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #5c1f2b;
+  --color-burgundy-deep: #3d121c;
+  --color-burgundy-soft: #7b2e3d;
+  --color-rose-wine: #944d59;
+
+  --color-olive: #4f5b37;
+  --color-olive-muted: #68734e;
+  --color-olive-dark: #3b4528;
+  --color-sage: #9aa284;
+  --color-sage-wash: #eef0e7;
+
+  --color-cream: #f8f3ea;
+  --color-cream-soft: #fdfaf4;
+  --color-cream-dark: #efe7d8;
+  --color-linen: #e1d5c2;
+  --color-champagne: #e8d8bd;
+  --color-gold: #a98650;
+  --color-gold-light: #cbb07f;
+
+  --color-espresso: #2c1e1b;
+  --color-taupe: #665851;
+  --color-taupe-light: #897a71;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.wedding-paper {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 8% 4%, rgba(154, 162, 132, 0.12), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 92% 90%, rgba(92, 31, 43, 0.08), transparent 60%);
+}
+
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: gentleFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+}
